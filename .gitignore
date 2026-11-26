@@ -1,0 +1,14 @@
+# Environments & Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local llama.cpp build
+llama.cpp/
+
+# Checkpoints and GGUF exports (optional, keep configs and scripts)
+checkpoints/
+exports/
+data/*.jsonl
+tokenizer/
+eval_results.json

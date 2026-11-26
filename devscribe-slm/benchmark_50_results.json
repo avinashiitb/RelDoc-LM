@@ -1,0 +1,71 @@
+{
+  "sql": {
+    "total": 50,
+    "valid": 47,
+    "pass_rate": 94.0,
+    "avg_latency_ms": 314.81621742248535,
+    "tokens_per_sec": 108.1901062113686,
+    "failures": [
+      {
+        "idx": 0,
+        "reason": "SQL ParseError: Expected table name but got <Token token_type: TokenType.R_BRACE, text: }, line: 1, col: 47, start: ",
+        "preview": "SELECT A.Name FROM Archaeologists A INNER JOIN}"
+      },
+      {
+        "idx": 10,
+        "reason": "Syntax error: Error tokenizing ' table_1601027_1 WHERE us_ms TotalDonation = \"$75'",
+        "preview": "SELECT japanese_model FROM table_1601027_1 WHERE us_ms TotalDonation = \"$75;"
+      },
+      {
+        "idx": 17,
+        "reason": "SQL ParseError: Invalid expression / Unexpected token. Line 1, Col: 40.\n  SELECT tatsuhito_ entreai_lombai_lombai\u001b[4",
+        "preview": "SELECT tatsuhito_ entreai_lombai_lombai) FROM table_name_38 WHERE ko } AVG(100 AS to_kanem_kanemmm ="
+      }
+    ]
+  },
+  "postgres": {
+    "total": 50,
+    "valid": 46,
+    "pass_rate": 92.0,
+    "avg_latency_ms": 427.51152515411377,
+    "tokens_per_sec": 118.5465116565696,
+    "failures": [
+      {
+        "idx": 3,
+        "reason": "PostgreSQL ParseError: Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 188.\n ",
+        "preview": "SELECT City, 100.0 * SUM(CASE WHEN AudienceCount = (SELECT MAX(CASE WHEN VisitorID = 'Yes' THEN 1 EL"
+      },
+      {
+        "idx": 28,
+        "reason": "PostgreSQL ParseError: Invalid expression / Unexpected token. Line 1, Col: 132.\n  earable) OVER (PARTITION BY Country ORDER",
+        "preview": "SELECT Country, AVG(Wearable) OVER (PARTITION BY Country ORDER BY Year ROWS BETWEEN 2 PRECEDING AND "
+      },
+      {
+        "idx": 40,
+        "reason": "PostgreSQL ParseError: Expecting ). Line 1, Col: 135.\n  WHERE user_id IN (SELECT user_id FROM (SELECT user_id, date, date, ",
+        "preview": "SELECT SUM(distance) FROM runs WHERE user_id IN (SELECT user_id FROM (SELECT user_id, date, date, da"
+      },
+      {
+        "idx": 44,
+        "reason": "PostgreSQL ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.temporal.DateDiff'>. Line 1, ",
+        "preview": "SELECT EXTRACT(YEAR FROM BirthDateDate) as Month, COUNT(*) as TotalMissions FROM PublicPlaytime JOIN"
+      }
+    ]
+  },
+  "mongodb": {
+    "total": 50,
+    "valid": 50,
+    "pass_rate": 100.0,
+    "avg_latency_ms": 596.543288230896,
+    "tokens_per_sec": 124.68500017925058,
+    "failures": []
+  },
+  "elastic": {
+    "total": 50,
+    "valid": 50,
+    "pass_rate": 100.0,
+    "avg_latency_ms": 395.9449005126953,
+    "tokens_per_sec": 121.93615813080028,
+    "failures": []
+  }
+}

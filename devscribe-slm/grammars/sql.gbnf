@@ -1,0 +1,70 @@
+# GBNF Grammar enforcing valid SQL Query output
+# Compatible with llama.cpp / llama-server constrained decoding
+
+root ::= ws sql-statement ws (";" ws)?
+
+sql-statement ::= select-statement
+
+select-statement ::= "SELECT" ws distinct-clause? select-items ws "FROM" ws table-name ws join-clause* where-clause? group-by-clause? having-clause? order-by-clause? limit-clause?
+
+distinct-clause ::= "DISTINCT" ws
+
+select-items ::= select-item (ws "," ws select-item)*
+
+select-item ::= "*" | column-expr (ws "AS" ws ident)?
+
+column-expr ::= aggregate-func | qualified-ident | ident | literal
+
+aggregate-func ::= ("COUNT" | "AVG" | "SUM" | "MIN" | "MAX") "(" ws ("*" | distinct-clause? column-expr) ws ")"
+
+table-name ::= ident (ws "AS" ws ident | ws ident)?
+
+join-clause ::= ws (("INNER" | "LEFT" | "RIGHT" | "FULL") ws)? "JOIN" ws table-name ws "ON" ws condition
+
+where-clause ::= ws "WHERE" ws condition
+
+condition ::= or-condition
+
+or-condition ::= and-condition (ws "OR" ws and-condition)*
+
+and-condition ::= not-condition (ws "AND" ws not-condition)*
+
+not-condition ::= ("NOT" ws)? predicate
+
+predicate ::= expr ws comp-op ws expr
+            | expr ws "IS" ws ("NOT" ws)? "NULL"
+            | expr ws ("NOT" ws)? "LIKE" ws string-literal
+            | expr ws ("NOT" ws)? "IN" ws "(" ws expr-list ws ")"
+            | "(" ws condition ws ")"
+
+comp-op ::= "=" | "!=" | "<>" | "<=" | ">=" | "<" | ">"
+
+expr-list ::= expr (ws "," ws expr)*
+
+expr ::= column-expr | literal
+
+group-by-clause ::= ws "GROUP BY" ws column-list
+
+having-clause ::= ws "HAVING" ws condition
+
+order-by-clause ::= ws "ORDER BY" ws order-item (ws "," ws order-item)*
+
+order-item ::= expr (ws ("ASC" | "DESC"))?
+
+limit-clause ::= ws "LIMIT" ws [0-9]+ (ws "OFFSET" ws [0-9]+)?
+
+column-list ::= column-expr (ws "," ws column-expr)*
+
+qualified-ident ::= ident "." ident
+
+ident ::= [a-zA-Z_][a-zA-Z0-9_]*
+
+literal ::= string-literal | number-literal | boolean-literal | "NULL"
+
+string-literal ::= "'" ([^'\\] | "\\" .)* "'"
+
+number-literal ::= "-"? [0-9]+ ("." [0-9]+)?
+
+boolean-literal ::= "TRUE" | "FALSE"
+
+ws ::= [ \t\n\r]*
